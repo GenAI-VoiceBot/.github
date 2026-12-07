@@ -26,6 +26,9 @@ LLM-анализ и скоринг, отчёты и веб-интерфейс.
 
 **`genai-tone-stt`** — ASR по gRPC, несколько реплик за воркерами.
 
+**`genai-anti-spoofing`** — HTTP-инференс моделей anti-spoofing (Spectra, SVM, LightGBM) для
+shadow-анализа звонков: три оценки на запрос. Решение и управление звонком — в воркере.
+
 **`genai-deployment`** — только compose и `make`: базы, брокер, LiveKit, Kamailio, Traefik,
 наблюдаемость.
 
