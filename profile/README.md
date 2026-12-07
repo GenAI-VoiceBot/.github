@@ -49,6 +49,25 @@ shadow-анализа звонков: три оценки на запрос. Р�
 За что не отвечает: архитектура сервисов, контракты между ними и конфигурация прода — это
 `genai-deployment` и сервисные репозитории.
 
+**`scenario_editor`** — локальный редактор YAML-сценариев RobotBlueprint: граф, формы, тестовый чат.
+
+**`agent-toolkit`** — общие правила, скиллы и субагенты для всех репозиториев. Ставится один раз на
+машину, дальше каждый `AGENTS.md` на него ссылается.
+
+## Агенты и инструменты
+
+В каждом репозитории есть `AGENTS.md` — правила для Codex, Cursor, Claude Code и OpenCode. Общая
+часть (скиллы `commit`, `create-branch`, `lint`, `no-comments`, субагенты `checker`, `docs-reader`,
+`log-reader`, `reviewer`) лежит в `agent-toolkit`:
+
+```bash
+git clone git@github.com:GenAI-VoiceBot/agent-toolkit.git ~/.agent-toolkit
+~/.agent-toolkit/install.sh
+```
+
+Проверка: `~/.agent-toolkit/install.sh --check`. Обновление: `git -C ~/.agent-toolkit pull`.
+Репозиторий private: нужен SSH-ключ с доступом к организации.
+
 ## Ветки и релиз
 
 1. Ветка от `dev` (в `genai-contracts` и `genai-prompt-tester` — от `main`).
