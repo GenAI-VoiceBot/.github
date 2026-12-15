@@ -61,12 +61,12 @@ flowchart TD
   CI --- DF[("dragonfly :6379")]
   subgraph ASR["Внешний analytics-узел ubuntu@158.160.201.41 · 10.130.0.23<br/>на узле работает один из двух вариантов"]
     GIGA["genai-gigaam-stt-1 :50051 · метрики :9102<br/>GigaAM v4 CTC e2e ONNX · gigaam_asr.v1.GigaAMASR<br/>ASR_PROVIDER=gigaam (текущий)"]
-    TONE["genai-tone-stt :50051 · метрики :9102<br/>T-one ONNX · tone_asr<br/>ASR_PROVIDER=tone (откат)"]
+    TONE["genai-tone-stt :50051 · метрики :9102<br/>T-one ONNX · tone_asr<br/>ASR_PROVIDER=tone"]
   end
   PG -->|"claim FOR UPDATE SKIP LOCKED"| BT["genai-background-tasks-1..2 :9106<br/>transcription → audio_quality → analysis → campaign_score → report_upload"]
   BT -->|"скачать запись"| S3[("MinIO :9000<br/>genai/calls/room/")]
   BT -->|"gRPC Transcribe (ASR_PROVIDER=gigaam)"| GIGA
-  BT -.->|"gRPC Transcribe (ASR_PROVIDER=tone, откат)"| TONE
+  BT -.->|"gRPC Transcribe (ASR_PROVIDER=tone)"| TONE
   BT -->|"HTTP :9091 или прямой LLM"| LLMG["genai-llm-gateway-1 :9109"]
   LLMG -->|"анализ: классификация, скоринг, возражения"| LLMP["LLM-провайдеры"]
   BT -->|"обновляет calls, call_post_processing, messages"| PG
