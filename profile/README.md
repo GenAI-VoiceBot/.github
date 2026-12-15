@@ -11,6 +11,7 @@ flowchart LR
   LSIP --> LK[LiveKit server]
   LK --> W[genai-agents-worker]
   W -->|gRPC| ASR[genai-tone-stt]
+  W -.->|gRPC, пост-звонок| GIGA[genai-gigaam-stt]
   W -->|gRPC| B[genai-agents]
   W -->|HTTP| LLM[LLM / TTS]
   B --> DB[(PostgreSQL / MinIO / Dragonfly)]
@@ -24,7 +25,11 @@ flowchart LR
 **`genai-agents`** — конфиг агентов, провайдеров и кампаний, приём результатов звонков,
 LLM-анализ и скоринг, отчёты и веб-интерфейс.
 
-**`genai-tone-stt`** — ASR по gRPC, несколько реплик за воркерами.
+**`genai-tone-stt`** — T-one ASR по gRPC для живых звонков: несколько реплик за воркерами
+и откат при проблемах.
+
+**`genai-gigaam-stt`** — GigaAM v4 ASR по gRPC для пост-аналитики звонков: Python/ONNX,
+лицензия MIT, метрики `gigaam_asr_*`, контракт `gigaam_asr.v1.GIGAAMASR`.
 
 **`genai-anti-spoofing`** — HTTP-инференс моделей anti-spoofing (Spectra, SVM, LightGBM) для
 shadow-анализа звонков: три оценки на запрос. Решение и управление звонком — в воркере.
